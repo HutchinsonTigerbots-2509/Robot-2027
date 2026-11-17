@@ -21,24 +21,40 @@
 #include <frc/kinematics/SwerveModuleState.h>
 #include <memory>
 
+#include <pathplanner/lib/config/RobotConfig.h>
+#include <pathplanner/lib/commands/PathPlannerAuto.h>
+#include <pathplanner/lib/auto/NamedCommands.h>
+#include <pathplanner/lib/controllers/PPHolonomicDriveController.h>
+#include <frc/geometry/Pose2d.h>
+#include <frc/kinematics/ChassisSpeeds.h>
+#include <frc/kinematics/SwerveDriveKinematics.h>
+#include <frc/geometry/Transform2d.h>
+#include <frc/DriverStation.h>
+#include <frc/geometry/Rotation2d.h>
+#include <frc/estimator/SwerveDrivePoseEstimator.h>
+#include <frc/kinematics/SwerveModuleState.h>
+
 class RobotContainer {
 private:
     units::meters_per_second_t MaxSpeed = 1.0 * TunerConstants::kSpeedAt12Volts; // kSpeedAt12Volts desired top speed
     units::radians_per_second_t MaxAngularRate = 0.75_tps; // 3/4 of a rotation per second max angular velocity
 
     /* Setting up bindings for necessary control of the swerve drive platform */
-    swerve::requests::FieldCentric drive = swerve::requests::FieldCentric{}
+    swerve::requests::FieldCentric tDrive = swerve::requests::FieldCentric{}
+        .WithDeadband(MaxSpeed * 0.1).WithRotationalDeadband(MaxAngularRate * 0.1) // Add a 10% deadband
+        .WithDriveRequestType(swerve::DriveRequestType::OpenLoopVoltage); // Use open-loop control for drive motors
+    swerve::requests::RobotCentric aDrive = swerve::requests::RobotCentric{}
         .WithDeadband(MaxSpeed * 0.1).WithRotationalDeadband(MaxAngularRate * 0.1) // Add a 10% deadband
         .WithDriveRequestType(swerve::DriveRequestType::OpenLoopVoltage); // Use open-loop control for drive motors
     swerve::requests::SwerveDriveBrake brake{};
     swerve::requests::PointWheelsAt point{};
-
+    swerve::requests::ApplyRobotSpeeds autoRobotSpeedsRequest = swerve::requests::ApplyRobotSpeeds();
     /* Note: This must be constructed before the drivetrain, otherwise we need to
      *       define a destructor to un-register the telemetry from the drivetrain */
     Telemetry logger{MaxSpeed};
-
-    frc2::CommandXboxController joystick{0};
     
+    frc2::CommandXboxController joystick{0};
+    subsystems::CommandSwerveDrivetrain drivetrain{TunerConstants::CreateDrivetrain()};
     double creepMult=1;
     //Auto stuff goes below this
     // frc::SendableChooser<frc2::Command*> autoChooser;
@@ -55,9 +71,11 @@ private:
     //swerve::requests::ApplyRobotSpeeds autoRobotSpeedsRequest = swerve::requests::ApplyRobotSpeeds();
     // frc::SwerveDrivePoseEstimator<4>* poseEstimator;
 public:
-    subsystems::CommandSwerveDrivetrain drivetrain{TunerConstants::CreateDrivetrain()};
-
+    void robotConfig();
+    void fieldConfig();
+    frc2::Command* GetAutonomousCommand();
     RobotContainer();
+    frc::SendableChooser<frc2::Command*> autoChooser;
     //Auto stuff goes below this
     void ConfigureBindings();
 
@@ -72,7 +90,7 @@ private:
 
 
 
-    // void ApplyStart();
     
+   
     // frc::SendableChooser<frc2::CommandPtr> GetSelection();
 };

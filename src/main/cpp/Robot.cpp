@@ -21,8 +21,8 @@ void Robot::DisabledPeriodic() {}
 void Robot::DisabledExit() {}
 
 void Robot::AutonomousInit() {
-    SignalLogger::Stop;
-    m_autonomousCommand = m_AutoContainer.GetAutonomousCommand();
+    SignalLogger::Stop();
+    m_autonomousCommand = m_Container.GetAutonomousCommand();
 
     if (m_autonomousCommand) {
         frc2::CommandScheduler::GetInstance().Schedule(m_autonomousCommand.value());
@@ -38,11 +38,12 @@ void Robot::AutonomousExit() {
 }
 
 void Robot::TeleopInit() {
+    m_Container.fieldConfig();
     SignalLogger::Stop();
     if (m_autonomousCommand) {
         frc2::CommandScheduler::GetInstance().Cancel(m_autonomousCommand.value());
     }
-    RobotContainer m_Container;
+    
     
 }
 

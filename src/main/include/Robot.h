@@ -11,7 +11,6 @@
 #include <optional>
 
 #include "RobotContainer.h"
-#include "AutoContainer.h"
 
 class Robot : public frc::TimedRobot {
 public:
@@ -33,8 +32,7 @@ public:
 private:
     std::optional<frc2::Command*> m_autonomousCommand;
 
-    AutoContainer m_AutoContainer;
-    
+    RobotContainer m_Container;
 
     /* log and replay timestamp and joystick data */
     ctre::phoenix6::HootAutoReplay m_timeAndJoystickReplay = ctre::phoenix6::HootAutoReplay{}

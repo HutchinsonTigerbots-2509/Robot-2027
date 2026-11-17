@@ -7,7 +7,13 @@
         {
           "type": "path",
           "data": {
-            "pathName": "Example Path"
+            "pathName": "Test2"
+          }
+        },
+        {
+          "type": "path",
+          "data": {
+            "pathName": "Test1"
           }
         }
       ]
