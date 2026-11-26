@@ -19,6 +19,8 @@
 #include <frc/geometry/Rotation2d.h>
 #include <frc/estimator/SwerveDrivePoseEstimator.h>
 #include <frc/kinematics/SwerveModuleState.h>
+#include <frc/filter/SlewRateLimiter.h>
+#include <units/dimensionless.h>
 #include <memory>
 
 #include <pathplanner/lib/config/RobotConfig.h>
@@ -40,10 +42,10 @@ private:
     units::radians_per_second_t MaxAngularRate = 0.75_tps; // 3/4 of a rotation per second max angular velocity
 
     /* Setting up bindings for necessary control of the swerve drive platform */
-    swerve::requests::FieldCentric tDrive = swerve::requests::FieldCentric{}
+    swerve::requests::FieldCentric fcDrive = swerve::requests::FieldCentric{}
         .WithDeadband(MaxSpeed * 0.1).WithRotationalDeadband(MaxAngularRate * 0.1) // Add a 10% deadband
         .WithDriveRequestType(swerve::DriveRequestType::OpenLoopVoltage); // Use open-loop control for drive motors
-    swerve::requests::RobotCentric aDrive = swerve::requests::RobotCentric{}
+    swerve::requests::RobotCentric rcDrive = swerve::requests::RobotCentric{}
         .WithDeadband(MaxSpeed * 0.1).WithRotationalDeadband(MaxAngularRate * 0.1) // Add a 10% deadband
         .WithDriveRequestType(swerve::DriveRequestType::OpenLoopVoltage); // Use open-loop control for drive motors
     swerve::requests::SwerveDriveBrake brake{};
@@ -52,12 +54,13 @@ private:
     /* Note: This must be constructed before the drivetrain, otherwise we need to
      *       define a destructor to un-register the telemetry from the drivetrain */
     Telemetry logger{MaxSpeed};
-    
+    frc::SlewRateLimiter<units::scalar> spdLimiter{2/ 1_s};
+    frc::SlewRateLimiter<units::scalar> rotLimiter{2/1_s};
     frc2::CommandXboxController joystick{0};
     subsystems::CommandSwerveDrivetrain drivetrain{TunerConstants::CreateDrivetrain()};
     double creepMult=1;
+    double velocityX,velocityY,rotRate;
     //Auto stuff goes below this
-    // frc::SendableChooser<frc2::Command*> autoChooser;
 
     // frc::Pose2d startPose=frc::Pose2d{0_m,0_m,0_deg};
     // //     // Locations for the swerve drive modules relative to the robot center.
@@ -71,26 +74,11 @@ private:
     //swerve::requests::ApplyRobotSpeeds autoRobotSpeedsRequest = swerve::requests::ApplyRobotSpeeds();
     // frc::SwerveDrivePoseEstimator<4>* poseEstimator;
 public:
-    void robotConfig();
+    void robotConfig(double velocityX,double velocityY,double rotRate);
     void fieldConfig();
     frc2::Command* GetAutonomousCommand();
     RobotContainer();
     frc::SendableChooser<frc2::Command*> autoChooser;
     //Auto stuff goes below this
     void ConfigureBindings();
-
-private:
-    //Methods
-    
-    //Methods for Auto
-    //void ConfigureAutoBuilder();
-
-
-
-
-
-
-    
-   
-    // frc::SendableChooser<frc2::CommandPtr> GetSelection();
 };

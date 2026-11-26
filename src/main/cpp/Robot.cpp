@@ -42,21 +42,16 @@ void Robot::TeleopInit() {
     SignalLogger::Stop();
     if (m_autonomousCommand) {
         frc2::CommandScheduler::GetInstance().Cancel(m_autonomousCommand.value());
-    }
-    
-    
+    }   
 }
-
 void Robot::TeleopPeriodic() {
     SignalLogger::Stop();
 }
-
 void Robot::TeleopExit() {}
 
 void Robot::TestInit() {
     frc2::CommandScheduler::GetInstance().CancelAll();
 }
-
 void Robot::TestPeriodic() {}
 
 void Robot::TestExit() {}
