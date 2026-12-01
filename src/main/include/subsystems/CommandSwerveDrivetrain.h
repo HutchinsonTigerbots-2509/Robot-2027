@@ -44,7 +44,7 @@ class CommandSwerveDrivetrain : public frc2::SubsystemBase, public TunerSwerveDr
             std::nullopt, // Use default ramp rate (1 V/s)
             4_V,          // Reduce dynamic step voltage to 4 V to prevent brownout
             std::nullopt, // Use default timeout (10 s)
-            // Log state with SignalLogger class
+            // Log state with SignalLogger classf
             [](frc::sysid::State state)
             {
                 SignalLogger::WriteString("SysIdTranslation_State", frc::sysid::SysIdRoutineLog::StateEnumToString(state));

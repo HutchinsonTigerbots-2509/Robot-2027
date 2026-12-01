@@ -45,6 +45,7 @@ void Robot::TeleopInit() {
     }   
 }
 void Robot::TeleopPeriodic() {
+    frc::SmartDashboard::PutData("pose2",LimelightHelpers::getBotPose2d("limelight-shoot"));
     SignalLogger::Stop();
 }
 void Robot::TeleopExit() {}

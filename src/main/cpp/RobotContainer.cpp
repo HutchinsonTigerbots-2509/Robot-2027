@@ -15,9 +15,10 @@ RobotContainer::RobotContainer()
 }
 
 void RobotContainer::ConfigureBindings()
-{
+{   
+    drivetrain.AddVisionMeasurement(LimelightHelpers::getBotPose2d("limelight-shoot"), units::time::second_t UTIME_NOW );
     joystick.LeftBumper().WhileTrue(frc2::InstantCommand([this]{creepMult=.5;}).ToPtr()).OnFalse(frc2::InstantCommand([this]{creepMult=1;}).ToPtr());
-    joystick.POVUp().OnTrue(frc2::InstantCommand([this]{drivetrain.GetPigeon2().SetYaw(0.0_deg);}).ToPtr());
+    joystick.Y().OnTrue(frc2::InstantCommand([this]{drivetrain.GetPigeon2().SetYaw(-45.0_deg);}).ToPtr());
 
     // Idle while the robot is disabled. This ensures the configured
     // neutral mode is applied to the drive motors while disabled.
@@ -79,7 +80,7 @@ void RobotContainer::fieldConfig(){
         // Drivetrain will execute this command periodically
         drivetrain.ApplyRequest([this]() -> auto&& {
             return fcDrive.WithVelocityX(spdLimiter.Calculate(-joystick.GetLeftY() )* MaxSpeed*creepMult) // Drive forward with negative Y (forward)
-                .WithVelocityY(spdLimiter.Calculate(-joystick.GetLeftX()) * MaxSpeed*creepMult) // Drive left with negative X (left)
+                .WithVelocityY(spdLimiter2.Calculate(-joystick.GetLeftX()) * MaxSpeed*creepMult) // Drive left with negative X (left)
                 .WithRotationalRate(rotLimiter.Calculate(-joystick.GetRightX()) * MaxAngularRate*creepMult); // Drive counterclockwise with negative X (left)
         })
     );

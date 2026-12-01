@@ -7,6 +7,8 @@
 #include "ctre/phoenix6/HootAutoReplay.hpp"
 
 #include <frc/TimedRobot.h>
+#include <frc/smartdashboard/SmartDashboard.h>
+#include <vision/LimelightHelpers.h>
 #include <frc2/command/CommandPtr.h>
 #include <optional>
 

@@ -22,6 +22,7 @@
 #include <frc/filter/SlewRateLimiter.h>
 #include <units/dimensionless.h>
 #include <memory>
+#include "vision/LimelightHelpers.h"
 
 #include <pathplanner/lib/config/RobotConfig.h>
 #include <pathplanner/lib/commands/PathPlannerAuto.h>
@@ -54,25 +55,15 @@ private:
     /* Note: This must be constructed before the drivetrain, otherwise we need to
      *       define a destructor to un-register the telemetry from the drivetrain */
     Telemetry logger{MaxSpeed};
-    frc::SlewRateLimiter<units::scalar> spdLimiter{2/ 1_s};
+    frc::SlewRateLimiter<units::scalar> spdLimiter{1/ 1_s};
+    frc::SlewRateLimiter<units::scalar> spdLimiter2{1/ 1_s};
     frc::SlewRateLimiter<units::scalar> rotLimiter{2/1_s};
     frc2::CommandXboxController joystick{0};
     subsystems::CommandSwerveDrivetrain drivetrain{TunerConstants::CreateDrivetrain()};
     double creepMult=1;
     double velocityX,velocityY,rotRate;
-    //Auto stuff goes below this
-
-    // frc::Pose2d startPose=frc::Pose2d{0_m,0_m,0_deg};
-    // //     // Locations for the swerve drive modules relative to the robot center.
-    // frc::Translation2d m_frontLeftLocation{8.5_in, 8.5_in};
-    // frc::Translation2d m_frontRightLocation{8.5_in, -8.5_in};
-    // frc::Translation2d m_backLeftLocation{-8.5_in, 8.5_in};
-    // frc::Translation2d m_backRightLocation{-8.5_in, -8.5_in};
-    //     // Creating my kinematics object using the module locations.
-    // frc::SwerveDriveKinematics<4> kinematics{
-    // m_frontLeftLocation, m_frontRightLocation, m_backLeftLocation,m_backRightLocation};
-    //swerve::requests::ApplyRobotSpeeds autoRobotSpeedsRequest = swerve::requests::ApplyRobotSpeeds();
-    // frc::SwerveDrivePoseEstimator<4>* poseEstimator;
+    
+    
 public:
     void robotConfig(double velocityX,double velocityY,double rotRate);
     void fieldConfig();
