@@ -8,6 +8,7 @@
 
 #include <frc/TimedRobot.h>
 #include <frc/smartdashboard/SmartDashboard.h>
+#include <frc/smartdashboard/Field2d.h>
 #include <vision/LimelightHelpers.h>
 #include <frc2/command/CommandPtr.h>
 #include <optional>
@@ -33,9 +34,8 @@ public:
 
 private:
     std::optional<frc2::Command*> m_autonomousCommand;
-
     RobotContainer m_Container;
-
+    frc::Field2d field;
     /* log and replay timestamp and joystick data */
     ctre::phoenix6::HootAutoReplay m_timeAndJoystickReplay = ctre::phoenix6::HootAutoReplay{}
         .WithTimestampReplay()

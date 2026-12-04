@@ -11,7 +11,8 @@ Robot::Robot() {}
 void Robot::RobotPeriodic() {
     m_timeAndJoystickReplay.Update();
     frc2::CommandScheduler::GetInstance().Run();
-    
+    field.SetRobotPose(m_Container.drivetrain.GetState().Pose);
+    frc::SmartDashboard::PutData("Pose",&field);
 }
 
 void Robot::DisabledInit() {}
@@ -45,7 +46,6 @@ void Robot::TeleopInit() {
     }   
 }
 void Robot::TeleopPeriodic() {
-    frc::SmartDashboard::PutData("pose2",LimelightHelpers::getBotPose2d("limelight-shoot"));
     SignalLogger::Stop();
 }
 void Robot::TeleopExit() {}

@@ -59,12 +59,12 @@ private:
     frc::SlewRateLimiter<units::scalar> spdLimiter2{1/ 1_s};
     frc::SlewRateLimiter<units::scalar> rotLimiter{2/1_s};
     frc2::CommandXboxController joystick{0};
-    subsystems::CommandSwerveDrivetrain drivetrain{TunerConstants::CreateDrivetrain()};
     double creepMult=1;
     double velocityX,velocityY,rotRate;
     
     
 public:
+    subsystems::CommandSwerveDrivetrain drivetrain{TunerConstants::CreateDrivetrain()};
     void robotConfig(double velocityX,double velocityY,double rotRate);
     void fieldConfig();
     frc2::Command* GetAutonomousCommand();

@@ -16,7 +16,7 @@ RobotContainer::RobotContainer()
 
 void RobotContainer::ConfigureBindings()
 {   
-    drivetrain.AddVisionMeasurement(LimelightHelpers::getBotPose2d("limelight-shoot"), units::time::second_t UTIME_NOW );
+    drivetrain.AddVisionMeasurement(LimelightHelpers::getBotPose2d("limelight-shoot"),LimelightHelpers::getBotPoseEstimate("limelight-shoot","botpose", false).timestampSeconds);      //units::time::second_t UTIME_NOW try this next
     joystick.LeftBumper().WhileTrue(frc2::InstantCommand([this]{creepMult=.5;}).ToPtr()).OnFalse(frc2::InstantCommand([this]{creepMult=1;}).ToPtr());
     joystick.Y().OnTrue(frc2::InstantCommand([this]{drivetrain.GetPigeon2().SetYaw(-45.0_deg);}).ToPtr());
 
