@@ -9,12 +9,6 @@
           "data": {
             "pathName": "Test2"
           }
-        },
-        {
-          "type": "path",
-          "data": {
-            "pathName": "Test1"
-          }
         }
       ]
     }

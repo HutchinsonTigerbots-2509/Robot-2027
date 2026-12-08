@@ -5,7 +5,7 @@
 #pragma once
 
 #include "ctre/phoenix6/HootAutoReplay.hpp"
-
+#include "vision/vision.hpp"
 #include <frc/TimedRobot.h>
 #include <frc/smartdashboard/SmartDashboard.h>
 #include <frc/smartdashboard/Field2d.h>

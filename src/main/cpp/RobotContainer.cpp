@@ -16,9 +16,9 @@ RobotContainer::RobotContainer()
 
 void RobotContainer::ConfigureBindings()
 {   
-    drivetrain.AddVisionMeasurement(LimelightHelpers::getBotPose2d("limelight-shoot"),LimelightHelpers::getBotPoseEstimate("limelight-shoot","botpose", false).timestampSeconds);      //units::time::second_t UTIME_NOW try this next
+          //units::time::second_t UTIME_NOW try this next
     joystick.LeftBumper().WhileTrue(frc2::InstantCommand([this]{creepMult=.5;}).ToPtr()).OnFalse(frc2::InstantCommand([this]{creepMult=1;}).ToPtr());
-    joystick.Y().OnTrue(frc2::InstantCommand([this]{drivetrain.GetPigeon2().SetYaw(-45.0_deg);}).ToPtr());
+    joystick.Y().OnTrue(frc2::InstantCommand([this]{drivetrain.GetPigeon2().SetYaw(-45_deg);}).ToPtr());
 
     // Idle while the robot is disabled. This ensures the configured
     // neutral mode is applied to the drive motors while disabled.

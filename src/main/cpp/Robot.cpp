@@ -11,6 +11,9 @@ Robot::Robot() {}
 void Robot::RobotPeriodic() {
     m_timeAndJoystickReplay.Update();
     frc2::CommandScheduler::GetInstance().Run();
+    if(LimelightHelpers::getTV("limelight-shoot")){
+        m_Container.drivetrain.AddVisionMeasurement(LimelightHelpers::getBotPoseEstimate("limelight-shoot","botpose_wpiblue",false).pose,LimelightHelpers::getBotPoseEstimate("limelight-shoot","botpose", false).timestampSeconds);
+    }
     field.SetRobotPose(m_Container.drivetrain.GetState().Pose);
     frc::SmartDashboard::PutData("Pose",&field);
 }
